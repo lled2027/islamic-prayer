@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json.schemastore.org/package.json",
+  "name": "islamic-prayer",
+  "version": "1.0.0",
+  "description": "Cross-platform desktop prayer-time widget with iOS 16 glassmorphic UI",
+  "main": "main.js",
+  "scripts": {
+    "start": "npx electron main.js",
+    "dev": "npx electron main.js --dev",
+    "dist": "npx electron-builder"
+  },
+  "author": "Mozumder",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.islamicprayer.app",
+    "productName": "Islamic Prayer",
+    "files": [
+      "main.js",
+      "preload.js",
+      "public/**/*",
+      "package.json"
+    ],
+    "mac": {
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "category": "public.app-category.productivity"
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ]
+    }
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}

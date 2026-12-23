@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prayer Widget</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="widget" id="widget">
+    <!-- Title Bar -->
+    <div class="titlebar" id="titlebar">
+      <span class="titlebar-title">Prayer Times</span>
+      <div class="titlebar-buttons">
+        <button class="tb-btn" id="btn-min" title="Minimize">–</button>
+        <button class="tb-btn" id="btn-close" title="Close">✕</button>
+      </div>
+    </div>
+
+    <!-- Ambient Glow -->
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+
+    <!-- Main Content -->
+    <div class="content">
+      <!-- Clock -->
+      <div class="card clock-card">
+        <div class="clock" id="clock">--:--:--</div>
+        <div class="clock-date" id="gregorian-date">Loading…</div>
+        <div class="hijri-date" id="hijri-date">—</div>
+      </div>
+
+      <!-- Next Prayer Countdown -->
+      <div class="card countdown-card">
+        <div class="countdown-label">Next Prayer</div>
+        <div class="countdown-name" id="next-prayer-name">—</div>
+        <div class="countdown-timer" id="countdown-timer">--:--:--</div>
+        <div class="countdown-bar"><div class="countdown-bar-fill" id="countdown-bar"></div></div>
+      </div>
+
+      <!-- Prayer Schedule -->
+      <div class="card schedule-card">
+        <div class="schedule-title">Today's Schedule</div>
+        <ul class="schedule-list" id="schedule-list">
+          <li class="schedule-item" data-prayer="Fajr">
+            <span class="prayer-name">Fajr</span>
+            <span class="prayer-time">--:--</span>
+          </li>
+          <li class="schedule-item" data-prayer="Dhuhr">
+            <span class="prayer-name">Dhuhr</span>
+            <span class="prayer-time">--:--</span>
+          </li>
+          <li class="schedule-item" data-prayer="Asr">
+            <span class="prayer-name">Asr</span>
+            <span class="prayer-time">--:--</span>
+          </li>
+          <li class="schedule-item" data-prayer="Maghrib">
+            <span class="prayer-name">Maghrib</span>
+            <span class="prayer-time">--:--</span>
+          </li>
+          <li class="schedule-item" data-prayer="Isha">
+            <span class="prayer-name">Isha</span>
+            <span class="prayer-time">--:--</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Location Badge -->
+      <div class="location-badge">
+        <span class="location-icon">📍</span>
+        <span>Seeb, Muscat · Oman</span>
+      </div>
+    </div>
+
+    <!-- Status / Error Banner -->
+    <div class="status-banner hidden" id="status-banner"></div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>   

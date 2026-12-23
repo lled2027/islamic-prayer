@@ -1,0 +1,249 @@
+/* ─── Reset & Base ─────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --glass-bg: rgba(255, 255, 255, 0.08);
+  --glass-border: rgba(255, 255, 255, 0.15);
+  --glass-highlight: rgba(255, 255, 255, 0.25);
+  --text-primary: rgba(255, 255, 255, 0.95);
+  --text-secondary: rgba(255, 255, 255, 0.6);
+  --text-accent: #6ee7b7;
+  --radius: 20px;
+  --radius-sm: 12px;
+  --blur: 20px;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
+  background: transparent;
+  user-select: none;
+}
+
+/* ─── Widget Container ─────────────────────────────────────────────────────── */
+.widget {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  border-radius: 24px;
+  overflow: hidden;
+  background: linear-gradient(160deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+}
+
+/* ─── Ambient Glows ────────────────────────────────────────────────────────── */
+.glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.4;
+  pointer-events: none;
+  z-index: 0;
+}
+.glow-1 {
+  width: 200px; height: 200px;
+  background: #6366f1;
+  top: -40px; right: -40px;
+}
+.glow-2 {
+  width: 160px; height: 160px;
+  background: #06b6d4;
+  bottom: 60px; left: -30px;
+}
+
+/* ─── Title Bar ────────────────────────────────────────────────────────────── */
+.titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  -webkit-app-region: drag;
+  z-index: 10;
+}
+.titlebar-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  letter-spacing: 0.5px;
+}
+.titlebar-buttons {
+  display: flex;
+  gap: 6px;
+  -webkit-app-region: no-drag;
+}
+.tb-btn {
+  width: 28px; height: 28px;
+  border: none;
+  border-radius: 50%;
+  background: var(--glass-bg);
+  color: var(--text-secondary);
+  font-size: 13px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+.tb-btn:hover { background: var(--glass-highlight); }
+
+/* ─── Content Area ─────────────────────────────────────────────────────────── */
+.content {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 8px 16px 16px;
+  overflow-y: auto;
+}
+
+/* ─── Glass Card (base) ────────────────────────────────────────────────────── */
+.card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--blur));
+  -webkit-backdrop-filter: blur(var(--blur));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  position: relative;
+  overflow: hidden;
+}
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--glass-highlight), transparent);
+}
+
+/* ─── Clock Card ───────────────────────────────────────────────────────────── */
+.clock-card { text-align: center; padding: 24px 20px; }
+.clock {
+  font-size: 52px;
+  font-weight: 200;
+  letter-spacing: -1px;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+.clock-date {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+.hijri-date {
+  font-size: 13px;
+  color: var(--text-accent);
+  margin-top: 6px;
+  font-weight: 500;
+}
+
+/* ─── Countdown Card ───────────────────────────────────────────────────────── */
+.countdown-card { text-align: center; }
+.countdown-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+.countdown-name {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.countdown-timer {
+  font-size: 36px;
+  font-weight: 300;
+  color: var(--text-accent);
+  font-variant-numeric: tabular-nums;
+  margin-top: 4px;
+}
+.countdown-bar {
+  margin-top: 12px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.countdown-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #6ee7b7, #34d399);
+  border-radius: 2px;
+  transition: width 1s linear;
+}
+
+/* ─── Schedule Card ────────────────────────────────────────────────────────── */
+.schedule-title {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+}
+.schedule-list { list-style: none; }
+.schedule-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  transition: background 0.2s;
+}
+.schedule-item:last-child { border-bottom: none; }
+.schedule-item.active {
+  background: rgba(110, 231, 183, 0.08);
+  border-radius: var(--radius-sm);
+  padding-left: 8px;
+  padding-right: 8px;
+}
+.schedule-item.passed .prayer-name,
+.schedule-item.passed .prayer-time { opacity: 0.4; }
+.prayer-name {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+.schedule-item.active .prayer-name { color: var(--text-accent); }
+.prayer-time {
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+.schedule-item.active .prayer-time { color: var(--text-accent); }
+
+/* ─── Location Badge ───────────────────────────────────────────────────────── */
+.location-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  padding: 6px;
+}
+.location-icon { font-size: 13px; }
+
+/* ─── Status Banner ────────────────────────────────────────────────────────── */
+.status-banner {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  padding: 10px 16px;
+  font-size: 12px;
+  text-align: center;
+  color: #fca5a5;
+  background: rgba(239, 68, 68, 0.15);
+  backdrop-filter: blur(var(--blur));
+  border-top: 1px solid rgba(239, 68, 68, 0.3);
+  z-index: 20;
+}
+.status-banner.hidden { display: none; }
+
+/* ─── Scrollbar ────────────────────────────────────────────────────────────── */
+.content::-webkit-scrollbar { width: 4px; }
+.content::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 2px; }   
