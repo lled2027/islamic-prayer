@@ -2,12 +2,14 @@
   "$schema": "https://json.schemastore.org/package.json",
   "name": "islamic-prayer",
   "version": "1.0.0",
-  "description": "Cross-platform desktop prayer-time widget with iOS 16 glassmorphic UI",
+  "description": "Prayer times, Hijri date and next-prayer countdown",
   "main": "main.js",
   "scripts": {
     "start": "npx electron main.js",
     "dev": "npx electron main.js --dev",
-    "dist": "npx electron-builder"
+    "dist": "npx electron-builder",
+    "dist:win": "npx electron-builder --win nsis",
+    "dist:linux": "npx electron-builder --linux AppImage deb rpm"
   },
   "author": "Mozumder",
   "license": "MIT",
@@ -27,28 +29,30 @@
       "public/**/*",
       "package.json"
     ],
-    "mac": {
-      "target": [
-        {
-          "target": "dmg",
-          "arch": [
-            "x64",
-            "arm64"
-          ],
-          "category": "public.app-category.productivity"
-        }
-      ]
-    },
     "win": {
       "target": [
-        "nsis"
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
       ]
     },
     "linux": {
       "target": [
-        "AppImage",
-        "rpm"
-      ]
+        { "target": "AppImage", "arch": ["x64"] },
+        { "target": "deb", "arch": ["x64"] },
+        { "target": "rpm", "arch": ["x64"] }
+      ],
+      "category": "Utility",
+      "synopsis": "Prayer times and Hijri calendar",
+      "description": "Islamic prayer times, Hijri date and next-prayer countdown widget.",
+      "maintainer": "Mozumder",
+      "deb": {
+        "priority": "optional"
+      },
+      "rpm": {
+        "compression": "xz"
+      }
     }
   }
 }
