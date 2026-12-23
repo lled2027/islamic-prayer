@@ -11,6 +11,9 @@
   },
   "author": "Mozumder",
   "license": "MIT",
+  "dependencies": {
+    "express": "^5.3.0"
+  },
   "devDependencies": {
     "electron": "^45.8.2",
     "electron-builder": "^26.18.0"
@@ -25,11 +28,14 @@
       "package.json"
     ],
     "mac": {
-      "target": [
-        "dmg",
-        "zip"
-      ],
-      "category": "public.app-category.productivity"
+      "target": {
+        "target": "dmg",
+        "arch": [
+          "x64",
+          "arm64"
+        ],
+        "category": "public.app-category.productivity"
+      }
     },
     "win": {
       "target": [
@@ -39,11 +45,8 @@
     "linux": {
       "target": [
         "AppImage",
-        "deb"
+        "rpm"
       ]
     }
-  },
-  "dependencies": {
-    "express": "^5.3.0"
   }
 }
