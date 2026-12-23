@@ -15,11 +15,11 @@ jobs:
       matrix:
         include:
           - os: ubuntu-latest
-            args: --linux
+            platform: linux
+            args: --linux AppImage deb rpm
           - os: windows-latest
-            args: --win
-          - os: macos-latest
-            args: --mac
+            platform: windows
+            args: --win nsis
 
     runs-on: ${{ matrix.os }}
 
@@ -29,15 +29,17 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - name: Install Linux RPM dependency
-        if: matrix.os == 'ubuntu-latest'
+      - name: Install RPM build dependency
+        if: matrix.platform == 'linux'
         run: sudo apt-get update && sudo apt-get install -y rpm
       - run: npm ci
-      - run: npx electron-builder ${{ matrix.args }} --publish never
-      - uses: softprops/action-gh-release@v2
+      - name: Build distributables
+        run: npx electron-builder ${{ matrix.args }} --publish never
+      - name: Upload release assets
+        uses: softprops/action-gh-release@v2
         with:
           files: |
             dist/*.AppImage
+            dist/*.deb
             dist/*.rpm
             dist/*.exe
-            dist/*.dmg
